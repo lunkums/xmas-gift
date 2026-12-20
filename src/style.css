@@ -180,6 +180,7 @@ main {
 	}
 
 	.q {
+		will-change: transform;
 		width: 50%;
 		height: 50%;
 		background-color: #900200;
