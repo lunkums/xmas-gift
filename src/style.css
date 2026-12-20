@@ -180,7 +180,6 @@ main {
 	}
 
 	.q {
-		will-change: transform;
 		width: 50%;
 		height: 50%;
 		background-color: #900200;
@@ -285,12 +284,13 @@ main {
 	--slow: 1;
 
 	.arm {
-		transition: transform calc(0.4s * var(--slow)) ease-in 0.8s;
+		transition: transform calc(0.6s * var(--slow)) ease-in 0.8s;
 	}
 	.q {
 		transition: transform calc(0.6s * var(--slow)) ease-in
-			calc(0.8s + 0.4s * var(--slow));
+			calc(0.8s + 0.6s * var(--slow));
 	}
+
 	.up {
 		transform-origin: top;
 	}
