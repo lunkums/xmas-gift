@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import * as conn from "./connections"
 import * as orbs from "./daily-orbs"
 import * as seldom from "./seldom"
@@ -185,9 +186,11 @@ function start() {
 		}
 	})
 
-	window.addEventListener("beforeunload", function (e) {
-		e.preventDefault()
-	})
+	if (!import.meta.env.DEV) {
+		window.addEventListener("beforeunload", function (e) {
+			e.preventDefault()
+		})
+	}
 
 	setGameMode(GameMode.Wordle)
 
