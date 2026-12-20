@@ -186,6 +186,13 @@ function start() {
 		}
 	})
 
+	document
+		.querySelector("#wrapping-paper .tag")!
+		.addEventListener("click", function (this: HTMLElement) {
+			this.classList.add("flung")
+			this.parentElement!.classList.add("opened")
+		})
+
 	if (!import.meta.env.DEV) {
 		window.addEventListener("beforeunload", function (e) {
 			e.preventDefault()
