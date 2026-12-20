@@ -185,6 +185,10 @@ function start() {
 		}
 	})
 
+	window.addEventListener("beforeunload", function (e) {
+		e.preventDefault()
+	})
+
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
