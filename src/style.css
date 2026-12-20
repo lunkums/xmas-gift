@@ -148,6 +148,15 @@ dialog:focus-visible {
 	outline: none;
 }
 
+html,
+body {
+	overscroll-behavior-y: none;
+}
+
+main {
+	overscroll-behavior-y: contain;
+}
+
 /*
  Wordle
  */
