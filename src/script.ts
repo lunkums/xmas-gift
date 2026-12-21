@@ -215,5 +215,5 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	//setGameMode(GameMode.Goodbye)
+	setGameMode(GameMode.DailyOrbs)
 }

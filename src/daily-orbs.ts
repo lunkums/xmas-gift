@@ -17,6 +17,7 @@ let bottomHomeButton =
 let scoreOrbs = document.querySelectorAll<HTMLSpanElement>(".score-orb")
 
 let forms = document.querySelectorAll<HTMLFormElement>(".orbs form")
+let winnerPopup = document.querySelector<HTMLDialogElement>(".orbs dialog")!
 
 let totalOrbs = 0
 
@@ -201,6 +202,8 @@ function start() {
 
 			let scoreOrbs = document.querySelector<HTMLDivElement>("#score-orbs")!
 			scoreOrbs.append(trophy)
+
+			winnerPopup.showModal()
 		}
 	}
 
@@ -761,6 +764,10 @@ function start() {
 		},
 		{ signal: abortController.signal },
 	)
+
+	winnerPopup.addEventListener("animationend", function (this) {
+		this.close()
+	})
 
 	// For testing, automatically toggles a specific puzzle
 	//document.querySelector<HTMLElement>("#TESTING")!.click()
