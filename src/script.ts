@@ -11,9 +11,10 @@ enum GameMode {
 	Connections,
 	DailyOrbs,
 	Seldom,
+	Goodbye,
 
 	First = Wordle,
-	Last = Seldom,
+	Last = Goodbye,
 }
 
 const GAME_MODE_NAME = [
@@ -22,6 +23,7 @@ const GAME_MODE_NAME = [
 	"connections",
 	"daily orbs",
 	"seldom",
+	"that's all!",
 ] as const
 
 let currentGameHeading = document.querySelector<HTMLHeadingElement>(
@@ -32,6 +34,7 @@ let wordleDiv = document.getElementById("wordle")
 let connectionsDiv = document.getElementById("connections")
 let dailyOrbsDiv = document.getElementById("daily-orbs")
 let seldomDiv = document.getElementById("seldom")
+let goodbyeDiv = document.querySelector<HTMLDivElement>("#goodbye")!
 
 let prevGameButton = document.getElementById("prev-game-button")
 let nextGameButton = document.getElementById("next-game-button")
@@ -102,6 +105,9 @@ function start() {
 			case GameMode.Seldom:
 				seldom.pause()
 				setElementHidden(seldomDiv, true)
+				break
+			case GameMode.Goodbye:
+				setElementHidden(goodbyeDiv, true)
 				fallthrough
 			case GameMode.Last:
 				setElementDisabled(nextGameButton, false)
@@ -138,6 +144,9 @@ function start() {
 			case GameMode.Seldom:
 				seldom.start()
 				setElementHidden(seldomDiv, false)
+				break
+			case GameMode.Goodbye:
+				setElementHidden(goodbyeDiv, false)
 				fallthrough
 			case GameMode.Last:
 				setElementDisabled(nextGameButton, true)
@@ -202,5 +211,5 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	//setGameMode(GameMode.Connections)
+	//setGameMode(GameMode.Goodbye)
 }

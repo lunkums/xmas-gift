@@ -131,11 +131,14 @@ header {
 }
 
 main {
-	margin-top: 0.5em;
 	flex: auto;
 	align-self: center;
 	width: 100%;
 	max-width: 1024px;
+}
+
+.game-div {
+	padding-top: 0.5em;
 }
 
 dialog::backdrop {
@@ -1363,5 +1366,220 @@ button.orbs {
 	}
 	100% {
 		transform: translate(-50%, -50%) scale(0) rotate(0deg);
+	}
+}
+
+/*
+ * Goodbye
+ */
+
+@keyframes snowflakes-fall {
+	0% {
+		transform: translateY(0);
+	}
+	100% {
+		transform: translateY(110vh);
+	}
+}
+@keyframes snowflakes-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	50% {
+		transform: translateX(80px);
+	}
+}
+
+#goodbye.game-div {
+	padding-top: 0;
+}
+
+#goodbye {
+	height: 100%;
+
+	.message {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 1;
+
+		padding: 0.75em 1.5em;
+		border-radius: 0.5em;
+
+		font-family: "Rokkitt", serif;
+		font-size: 2.5em;
+		color: #5a1a1a;
+		white-space: nowrap;
+
+		.signature {
+			display: block;
+			text-align: right;
+			font-size: 0.6em;
+			font-style: italic;
+		}
+	}
+
+	.snowflakes {
+		display: block;
+		position: relative;
+		overflow: hidden;
+		height: 100%;
+	}
+
+	.snowflake {
+		position: absolute;
+		top: -10%;
+		z-index: 1;
+		color: #fff;
+		font-size: 1em;
+		font-family: Arial, sans-serif;
+	}
+
+	&::after {
+		--tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Crect x='17' y='46' width='6' height='14' fill='%236b4226'/%3E%3Cg fill='%2326492d'%3E%3Cpolygon points='20,0 30,18 10,18'/%3E%3Cpolygon points='20,10 34,32 6,32'/%3E%3Cpolygon points='20,22 38,48 2,48'/%3E%3C/g%3E%3C/svg%3E");
+
+		content: "";
+		position: absolute;
+		left: 74%;
+		bottom: 12%;
+		transform: translateX(-50%);
+		z-index: 1;
+		width: 75px;
+		height: 70px;
+		background:
+			var(--tree) left bottom / 40px 60px no-repeat,
+			var(--tree) right bottom 8px / 40px 60px no-repeat;
+	}
+
+	.snowflakes {
+		--cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cg fill='%23fff' opacity='0.85'%3E%3Crect x='10' y='28' width='80' height='20' rx='10'/%3E%3Ccircle cx='32' cy='28' r='14'/%3E%3Ccircle cx='55' cy='22' r='18'/%3E%3Ccircle cx='74' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+
+		background:
+			var(--cloud) 10% 12% / 180px auto no-repeat,
+			var(--cloud) 75% 6% / 240px auto no-repeat,
+			var(--cloud) 45% 28% / 140px auto no-repeat,
+			linear-gradient(to bottom, #576687, #edc595, #e88d41);
+	}
+
+	.snowflakes::before,
+	.snowflakes::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+
+	/* back hill */
+	.snowflakes::before {
+		height: 35%;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C30 10 60 50 100 75 V100 H0 Z' fill='%23e6eef8'/%3E%3C/svg%3E");
+	}
+
+	/* front hill */
+	.snowflakes::after {
+		height: 25%;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 80 C40 80 60 20 100 35 V100 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+	}
+
+	.snowflake,
+	.snowflake .inner {
+		animation-iteration-count: infinite;
+		animation-play-state: running;
+	}
+	.snowflake {
+		-webkit-user-select: none;
+		user-select: none;
+		cursor: default;
+		pointer-events: none;
+		animation-name: snowflakes-shake;
+		animation-duration: 3s;
+		animation-timing-function: ease-in-out;
+	}
+	.snowflake .inner {
+		animation-duration: 10s;
+		animation-name: snowflakes-fall;
+		animation-timing-function: linear;
+	}
+	.snowflake:nth-of-type(0) {
+		left: 1%;
+		animation-delay: 0s;
+	}
+	.snowflake:nth-of-type(0) .inner {
+		animation-delay: 0s;
+	}
+	.snowflake:first-of-type {
+		left: 10%;
+		animation-delay: 1s;
+	}
+	.snowflake:first-of-type .inner,
+	.snowflake:nth-of-type(8) .inner {
+		animation-delay: 1s;
+	}
+	.snowflake:nth-of-type(2) {
+		left: 20%;
+		animation-delay: 0.5s;
+	}
+	.snowflake:nth-of-type(2) .inner,
+	.snowflake:nth-of-type(6) .inner {
+		animation-delay: 6s;
+	}
+	.snowflake:nth-of-type(3) {
+		left: 30%;
+		animation-delay: 2s;
+	}
+	.snowflake:nth-of-type(11) .inner,
+	.snowflake:nth-of-type(3) .inner {
+		animation-delay: 4s;
+	}
+	.snowflake:nth-of-type(4) {
+		left: 40%;
+		animation-delay: 2s;
+	}
+	.snowflake:nth-of-type(10) .inner,
+	.snowflake:nth-of-type(4) .inner {
+		animation-delay: 2s;
+	}
+	.snowflake:nth-of-type(5) {
+		left: 50%;
+		animation-delay: 3s;
+	}
+	.snowflake:nth-of-type(5) .inner {
+		animation-delay: 8s;
+	}
+	.snowflake:nth-of-type(6) {
+		left: 60%;
+		animation-delay: 2s;
+	}
+	.snowflake:nth-of-type(7) {
+		left: 70%;
+		animation-delay: 1s;
+	}
+	.snowflake:nth-of-type(7) .inner {
+		animation-delay: 2.5s;
+	}
+	.snowflake:nth-of-type(8) {
+		left: 80%;
+		animation-delay: 0s;
+	}
+	.snowflake:nth-of-type(9) {
+		left: 90%;
+		animation-delay: 1.5s;
+	}
+	.snowflake:nth-of-type(9) .inner {
+		animation-delay: 3s;
+	}
+	.snowflake:nth-of-type(10) {
+		left: 25%;
+		animation-delay: 0s;
+	}
+	.snowflake:nth-of-type(11) {
+		left: 65%;
+		animation-delay: 2.5s;
 	}
 }
