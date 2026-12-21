@@ -1441,6 +1441,45 @@ button.orbs {
 	}
 }
 
+#seldom {
+	#game-over {
+		all: unset;
+		font-family: "Libre Franklin", sans-serif;
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		width: fit-content;
+		height: fit-content;
+		padding: 1em;
+		border: 2px solid rgb(232, 226, 217);
+		border-radius: 1em;
+		box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+		background: white;
+		color: black;
+		font-size: 1em;
+		text-align: center;
+		animation: grow 0.3s ease-out;
+		cursor: pointer;
+
+		&:not([open]) {
+			display: none;
+		}
+
+		#total-score {
+			margin: 0.25em 0;
+			font-size: 4em;
+			font-weight: bold;
+			line-height: 1;
+		}
+	}
+}
+
+@keyframes grow {
+	from {
+		scale: 0;
+	}
+}
+
 /*
  * Goodbye
  */

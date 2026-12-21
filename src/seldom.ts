@@ -42,6 +42,12 @@ let seldomPopup = document.querySelector(
 	guessIdx: number
 }
 
+let gameOverPopup =
+	document.querySelector<HTMLDialogElement>("#seldom #game-over")!
+let totalScoreSpan = document.querySelector<HTMLSpanElement>(
+	"#seldom #total-score",
+)!
+
 let errorTextTimeout = 0
 let gameOverTimeout = 0
 
@@ -108,6 +114,12 @@ function start() {
 
 	function isGameOver(): boolean {
 		return guessesMade >= guessRows.length
+	}
+
+	function showGameOver() {
+		guessInput.placeholder = "Total score: " + totalScore
+		totalScoreSpan.textContent = totalScore.toString()
+		gameOverPopup.show()
 	}
 
 	clearErrorText()
@@ -255,12 +267,20 @@ function start() {
 					scorePopup.classList.remove("pulse")
 					scorePopup.close()
 
+					if (isGameOver() && score !== 0) {
+						showGameOver()
+					}
+
 					if (score === 0) {
 						seldomPopup.showModal()
 						seldomPopup.classList.add("flair")
 						setTimeout(function () {
 							seldomPopup.classList.remove("flair")
 							seldomPopup.close()
+
+							if (isGameOver()) {
+								showGameOver()
+							}
 						}, 1000)
 					}
 					return
@@ -284,20 +304,24 @@ function start() {
 			totalScore += score
 
 			if (isGameOver()) {
-				guessInput.placeholder = "Total score: " + totalScore
+				guessInput.placeholder = ""
 				guessInput.disabled = true
 				goButton.disabled = true
-
-				gameOverTimeout = window.setTimeout(() => {
-					// window.alert(
-					// 	"Name a song that has appeared on a mixtape from " +
-					// 		"Oli or Luke (excluding songs they've " +
-					// 		"personally written or covered)\n\n" +
-					// 		totalScore,
-					// )
-				}, 100)
 			} else {
-				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}`
+				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}...`
+			}
+		},
+		{ signal: abortController.signal },
+	)
+
+	gameOverPopup.addEventListener(
+		"click",
+		function (this) {
+			this.animate(
+				{ scale: 0 },
+				{ duration: 300, easing: "ease-in" },
+			).onfinish = function () {
+				gameOverPopup.close()
 			}
 		},
 		{ signal: abortController.signal },

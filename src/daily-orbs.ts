@@ -765,9 +765,13 @@ function start() {
 		{ signal: abortController.signal },
 	)
 
-	winnerPopup.addEventListener("animationend", function (this) {
-		this.close()
-	})
+	winnerPopup.addEventListener(
+		"animationend",
+		function (this) {
+			this.close()
+		},
+		{ signal: abortController.signal },
+	)
 
 	// For testing, automatically toggles a specific puzzle
 	//document.querySelector<HTMLElement>("#TESTING")!.click()

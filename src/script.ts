@@ -200,8 +200,8 @@ function start() {
 	})
 
 	document
-		.querySelector("#wrapping-paper .tag")!
-		.addEventListener("click", function (this: HTMLElement) {
+		.querySelector<HTMLElement>("#wrapping-paper .tag")!
+		.addEventListener("click", function (this) {
 			this.classList.add("flung")
 			this.parentElement!.classList.add("opened")
 		})
@@ -215,5 +215,5 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	setGameMode(GameMode.DailyOrbs)
+	setGameMode(GameMode.Seldom)
 }
