@@ -10,7 +10,7 @@
 		<link rel="stylesheet" href="src/style.css" />
 	</head>
 	<body>
-		<div id="wrapping-paper">
+		<div id="wrapping-paper" hidden>
 			<span class="q tl"></span>
 			<span class="q tr"></span>
 			<span class="q bl"></span>
@@ -1036,6 +1036,10 @@
 					<p>Total score:</p>
 					<p id="total-score"></p>
 					<p>That's better than 100% of players!</p>
+					<details id="all-answers">
+						<summary>See all answers</summary>
+						<ul id="answer-list"></ul>
+					</details>
 				</dialog>
 				<div id="gauge-div">
 					<p class="gauge-label">Obvious 100</p>

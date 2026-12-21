@@ -48,6 +48,13 @@ let totalScoreSpan = document.querySelector<HTMLSpanElement>(
 	"#seldom #total-score",
 )!
 
+let allAnswers = document.querySelector<HTMLDetailsElement>(
+	"#seldom #all-answers",
+)!
+let answerList = document.querySelector<HTMLUListElement>(
+	"#seldom #answer-list",
+)!
+
 let errorTextTimeout = 0
 let gameOverTimeout = 0
 
@@ -119,6 +126,7 @@ function start() {
 	function showGameOver() {
 		guessInput.placeholder = "Total score: " + totalScore
 		totalScoreSpan.textContent = totalScore.toString()
+		allAnswers.open = false
 		gameOverPopup.show()
 	}
 
@@ -151,6 +159,22 @@ function start() {
 		},
 		{ signal: abortController.signal },
 	)
+
+	function lerpColor(t: number, a: [number, number, number]) {
+		// from https://en.wikipedia.org/wiki/Linear_interpolation
+		function lerp(a: number, b: number, t: number) {
+			return a * (1 - t) + b * t
+		}
+
+		//color: rgb(212, 204, 192)
+		//color: rgb(232, 169, 18)
+		return (
+			"#" +
+			Math.round(lerp(a[0], 232, t)).toString(16) +
+			Math.round(lerp(a[1], 169, t)).toString(16) +
+			Math.round(lerp(a[2], 18, t)).toString(16)
+		)
+	}
 
 	goButton.addEventListener(
 		"click",
@@ -213,22 +237,6 @@ function start() {
 
 			let t = (matchingSongIdx + 1) / sortedSongs.length
 			let score = getScore(t)
-
-			function lerpColor(t: number, a: [number, number, number]) {
-				// from https://en.wikipedia.org/wiki/Linear_interpolation
-				function lerp(a: number, b: number, t: number) {
-					return a * (1 - t) + b * t
-				}
-
-				//color: rgb(212, 204, 192)
-				//color: rgb(232, 169, 18)
-				return (
-					"#" +
-					Math.round(lerp(a[0], 232, t)).toString(16) +
-					Math.round(lerp(a[1], 169, t)).toString(16) +
-					Math.round(lerp(a[2], 18, t)).toString(16)
-				)
-			}
 
 			scorePopup.textContent = "100"
 			scorePopup.startTime = performance.now()
@@ -314,18 +322,36 @@ function start() {
 		{ signal: abortController.signal },
 	)
 
-	gameOverPopup.addEventListener(
-		"click",
-		function (this) {
-			this.animate(
-				{ scale: 0 },
-				{ duration: 300, easing: "ease-in" },
-			).onfinish = function () {
-				gameOverPopup.close()
-			}
-		},
-		{ signal: abortController.signal },
+	answerList.replaceChildren(
+		...sortedSongs.map((song, i) => {
+			let score = getScore((i + 1) / sortedSongs.length)
+			let lerpT = 1 - score / 100
+
+			let li = document.createElement("li")
+			let titleSpan = document.createElement("span")
+			let scoreSpan = document.createElement("span")
+			titleSpan.textContent = song.title
+			scoreSpan.textContent = score.toString()
+			scoreSpan.style.color = lerpColor(lerpT, [161, 161, 161])
+			li.append(titleSpan, scoreSpan)
+			return li
+		}),
 	)
+
+	// gameOverPopup.addEventListener(
+	// 	"click",
+	// 	function (this) {
+	// 		this.animate(
+	// 			{ scale: 0 },
+	// 			{ duration: 300, easing: "ease-in" },
+	// 		).onfinish = function () {
+	// 			gameOverPopup.close()
+	// 		}
+	// 	},
+	// 	{ signal: abortController.signal },
+	// )
+
+	//showGameOver()
 }
 
 function pause() {
