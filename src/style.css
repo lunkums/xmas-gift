@@ -653,6 +653,8 @@ button.orbs {
 
 .orbs {
 	dialog {
+		font-family: "Libre Franklin", sans-serif;
+
 		&[open] {
 			display: flex;
 			flex-direction: column;
