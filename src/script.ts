@@ -40,6 +40,10 @@ let prevGameButton = document.getElementById("prev-game-button")
 let nextGameButton = document.getElementById("next-game-button")
 let gameMode = GameMode.None
 
+// Preload the fonts
+document.fonts.load("1em Rokkitt")
+document.fonts.load("italic 1em Rokkitt")
+
 start()
 
 function start() {
